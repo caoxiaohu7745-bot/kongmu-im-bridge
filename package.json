@@ -4,12 +4,10 @@
   "private": true,
   "description": "kongmu-im-bridge：DeepSeek Harness 的 IM 桥插件家族（衍生自 dsh-im-bridge）——核心 kongmu-im + 飞书渠道 kongmu-im-feishu，让 DSH 通过飞书可指挥、可通知、可审批。",
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
+  "//": "不发布 npm：GitHub 直装时 pnpm 会把本根包的 dependencies 当注册表依赖解析，因此用 file: 相对路径指向仓库内包（workspaces 需移除，避免与 file: 冲突）。",
   "dependencies": {
-    "kongmu-im": "^1.0.5",
-    "kongmu-im-feishu": "^1.0.5"
+    "kongmu-im": "file:packages/im",
+    "kongmu-im-feishu": "file:packages/im-feishu"
   },
   "files": [
     "cordis.patch.yml"
