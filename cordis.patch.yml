@@ -3,13 +3,16 @@
 # 用途：让一键安装生效（GitHub 直装，无需发布 npm）：
 #   dsh plugin --profile web add github:caoxiaohu7745-bot/kongmu-im-bridge
 #
-# 实现说明：pnpm 会把本 bundle 装进 profile 的 node_modules/kongmu-im-bridge，
-# 其成员包不会被提升到 profile 顶层；而 DSH 加载器对裸包名是从 profile 目录
-# 解析的。因此这里直接用「相对 profile 配置目录」的路径引用成员包目录，
-# 保证 GitHub 直装后两个插件行一定能解析（@deepseek-ai/* 依赖由 web profile
-# 自身提供，随 dsh-base/dsh-web-app 已在 profile node_modules 中）。
+# 实现说明：
+# - pnpm 会把本 bundle 装进 profile 的 node_modules/kongmu-im-bridge，成员包不会
+#   被提升到 profile 顶层；而加载器对裸包名从 profile 目录解析，因此直接用
+#   「相对 profile 配置目录」的路径指向成员包的入口文件（ESM 不支持目录导入，
+#   必须指向具体文件）。
+# - 依赖解析：profile node_modules 提供 @larksuiteoapi/node-sdk、qrcode 等
+#   （nodeLinker: hoisted）；@deepseek-ai/* 沿目录上溯经 junction 命中 DSH 安装
+#   目录的 node_modules——与 web profile 现有插件（dsh-im 等）的解析路径一致。
 - insert:
     - id: im
-      name: './node_modules/kongmu-im-bridge/packages/im'
+      name: './node_modules/kongmu-im-bridge/packages/im/lib/index.js'
     - id: im-feishu
-      name: './node_modules/kongmu-im-bridge/packages/im-feishu'
+      name: './node_modules/kongmu-im-bridge/packages/im-feishu/lib/index.js'
