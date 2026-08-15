@@ -4,11 +4,11 @@
   "private": true,
   "description": "kongmu-im-bridge：DeepSeek Harness 的 IM 桥插件家族（衍生自 dsh-im-bridge）——核心 kongmu-im + 飞书渠道 kongmu-im-feishu，让 DSH 通过飞书可指挥、可通知、可审批。",
   "type": "module",
-  "//": "不发布 npm：GitHub 直装时 pnpm 会把本根包的 dependencies 当注册表依赖解析，因此用 file: 相对路径指向仓库内包（workspaces 需移除，避免与 file: 冲突）。",
-  "dependencies": {
-    "kongmu-im": "file:packages/im",
-    "kongmu-im-feishu": "file:packages/im-feishu"
-  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "//": "不发布 npm：本 bundle 作为 GitHub 直装入口。prepare 在 git 安装时于仓库内执行 pnpm install，把成员包的依赖（lark SDK 等）装进仓库 node_modules；cordis.patch.yml 用相对路径引用成员包目录，保证解析。不声明根 dependencies（声明了 pnpm 会去注册表解析）。",
+  "prepare": "pnpm install --no-frozen-lockfile",
   "files": [
     "cordis.patch.yml"
   ],
@@ -39,7 +39,10 @@
     "@deepseek-ai/dsh-tool-bash": "^0.1.0-rc.6",
     "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
     "@deepseek-ai/dsh-user-approval": "^0.1.0-rc.6",
-    "@larksuiteoapi/node-sdk": "^1.73.0"
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@larksuiteoapi/node-sdk": "^1.73.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
   },
   "engines": {
     "node": ">=22"

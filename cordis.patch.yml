@@ -1,12 +1,15 @@
 # kongmu-im-bridge 仓库根 bundle（dsh.bundle manifest 要求的加载配置）
 #
-# 用途：让一键安装生效：
+# 用途：让一键安装生效（GitHub 直装，无需发布 npm）：
 #   dsh plugin --profile web add github:caoxiaohu7745-bot/kongmu-im-bridge
-# 等价于分别安装 kongmu-im（核心）+ kongmu-im-feishu（飞书渠道）；
-# 插件代码来自根依赖里声明的 npm 发布包（版本与 Release 自动同步，
-# 见 .github/workflows/npm-publish.yml）。
+#
+# 实现说明：pnpm 会把本 bundle 装进 profile 的 node_modules/kongmu-im-bridge，
+# 其成员包不会被提升到 profile 顶层；而 DSH 加载器对裸包名是从 profile 目录
+# 解析的。因此这里直接用「相对 profile 配置目录」的路径引用成员包目录，
+# 保证 GitHub 直装后两个插件行一定能解析（@deepseek-ai/* 依赖由 web profile
+# 自身提供，随 dsh-base/dsh-web-app 已在 profile node_modules 中）。
 - insert:
     - id: im
-      name: kongmu-im
+      name: './node_modules/kongmu-im-bridge/packages/im'
     - id: im-feishu
-      name: kongmu-im-feishu
+      name: './node_modules/kongmu-im-bridge/packages/im-feishu'
