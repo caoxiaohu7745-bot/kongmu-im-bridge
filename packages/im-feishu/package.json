@@ -1,0 +1,76 @@
+{
+  "name": "kongmu-im-feishu",
+  "version": "1.0.5",
+  "description": "飞书渠道适配器（kongmu-im 插件家族，衍生自 dsh-im-feishu）：WebSocket 长连接免公网 + 审批卡片按钮 + 群聊 @ 过滤 + 流式卡片原地更新。需要真实飞书自建应用凭据。",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "kongmu-im-feishu-qr": "bin/feishu-qr.mjs"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "client",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build:client": "node client/build.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.73.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "kongmu-im": "^1.0.5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/kongmu-im-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/kongmu-im-bridge/issues"
+  },
+  "homepage": "https://github.com/your-org/kongmu-im-bridge",
+  "author": "kongmu-im-bridge contributors",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "feishu",
+    "lark",
+    "im-bridge",
+    "kongmu"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

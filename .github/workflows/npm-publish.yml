@@ -1,0 +1,100 @@
+name: npm publish
+
+# 手动在 GitHub 打 Release（tag 形如 v1.0.6）即触发：
+#   测试 → 把 tag 版本同步进 2 个包的 package.json → 按顺序发布到 npm
+#   → 把版本同步提交回仓库（仓库 package.json 永远与 npm 已发布版本一致）。
+# 不需要在本地跑任何发布命令。
+#
+# 首次配置（一次性）：
+#   1. npmjs.com → Access Tokens → Generate New Token → Automation
+#   2. 仓库 Settings → Secrets → New repository secret → 名字 NPM_TOKEN，值=token
+#
+# 发布流程（以后每次都一样）：
+#   1. GitHub 仓库 → Releases → Draft a new release
+#   2. Choose a tag → 新建 v1.0.6（版本号随意，但必须是 semver，如 v1.0.6 / v1.2.3）
+#   3. 写标题/说明 → Publish release
+#   4. 到 Actions 页看发布进度，完成后 npm 上即可见，仓库 package.json 也自动同步
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org/
+      - run: npm ci
+      - name: 测试
+        run: npm test
+      - name: 同步版本（tag → 2 包 version + 渠道 peer 范围 + 根包 version/依赖范围）
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          echo "发布版本: $VERSION"
+          echo "IM_VERSION=$VERSION" >> "$GITHUB_ENV"
+          node - "$VERSION" <<'EOF'
+          const fs = require('fs');
+          const v = process.argv[2];
+          const pkgs = ['packages/im', 'packages/im-feishu'];
+          for (const dir of pkgs) {
+            const f = `${dir}/package.json`;
+            const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+            d.version = v;
+            // 渠道包对核心的 peer 范围必须同步，否则 npm 会去 registry 找旧版本（404）
+            if (d.peerDependencies && d.peerDependencies['kongmu-im']) {
+              d.peerDependencies['kongmu-im'] = `^${v}`;
+            }
+            fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n');
+          }
+          // 根包（kongmu-im-bridge）：版本与对 2 个发布包的依赖范围同步，
+          // 这样 dsh plugin add github:your-org/kongmu-im-bridge 装到的永远是最新发布版
+          const root = 'package.json';
+          const rd = JSON.parse(fs.readFileSync(root, 'utf8'));
+          rd.version = v;
+          for (const dep of ['kongmu-im', 'kongmu-im-feishu']) {
+            if (rd.dependencies && rd.dependencies[dep]) rd.dependencies[dep] = `^${v}`;
+          }
+          fs.writeFileSync(root, JSON.stringify(rd, null, 2) + '\n');
+          console.log('已同步 2 包 + 根包版本、peer 与依赖范围到', v);
+          EOF
+      - name: 重建依赖树（workspace 链接匹配新版本/新 peer）
+        run: npm install --no-audit --no-fund
+      - name: 发布 kongmu-im（核心，先发）
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view kongmu-im@${{ env.IM_VERSION }} version >/dev/null 2>&1; then
+            echo "kongmu-im@${{ env.IM_VERSION }} 已存在，跳过"
+          else
+            npm publish --workspace kongmu-im
+          fi
+      - name: 发布 kongmu-im-feishu
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view kongmu-im-feishu@${{ env.IM_VERSION }} version >/dev/null 2>&1; then
+            echo "已存在，跳过"
+          else
+            npm publish --workspace kongmu-im-feishu
+          fi
+      - name: 把版本同步提交回仓库（零本地命令）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json packages/im/package.json packages/im-feishu/package.json
+          if git diff --cached --quiet; then
+            echo "package.json 版本与 tag 一致，无变更可提交"
+          else
+            # release 事件下 checkout 处于 detached HEAD，必须显式推到分支名
+            git commit -m "chore: sync versions to ${{ env.IM_VERSION }} (release ${{ github.event.release.tag_name }})"
+            git push origin HEAD:main
+          fi

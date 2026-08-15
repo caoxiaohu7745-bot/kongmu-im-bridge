@@ -1,0 +1,62 @@
+{
+  "name": "kongmu-im",
+  "version": "1.0.5",
+  "description": "统一 IM 桥核心插件（kongmu-im-bridge 家族，衍生自 dsh-im-bridge）：让 DeepSeek Harness 通过 IM 可指挥、可通知、可审批（会话映射 / 命令 / 通知总线 / 审批流 / MockChannel）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./mock-channel": {
+      "default": "./lib/mock-channel.js"
+    },
+    "./channel": {
+      "default": "./lib/channel.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-agent": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/kongmu-im-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/kongmu-im-bridge/issues"
+  },
+  "homepage": "https://github.com/your-org/kongmu-im-bridge",
+  "author": "kongmu-im-bridge contributors",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "im-bridge",
+    "chatbot",
+    "approval",
+    "notifications",
+    "kongmu"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

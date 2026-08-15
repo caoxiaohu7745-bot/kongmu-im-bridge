@@ -1,0 +1,70 @@
+{
+  "name": "kongmu-im-bridge",
+  "version": "1.0.5",
+  "private": true,
+  "description": "kongmu-im-bridge：DeepSeek Harness 的 IM 桥插件家族（衍生自 dsh-im-bridge）——核心 kongmu-im + 飞书渠道 kongmu-im-feishu，让 DSH 通过飞书可指挥、可通知、可审批。",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "kongmu-im": "^1.0.5",
+    "kongmu-im-feishu": "^1.0.5"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"packages/*/test/*.test.js\" \"demo/*.test.js\"",
+    "test:im": "node --test --test-timeout=60000 \"packages/im/test/*.test.js\"",
+    "test:feishu": "node --test --test-timeout=30000 \"packages/im-feishu/test/*.test.js\""
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-agent": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-agent-loop": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-agent-loop-testkit": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-bash-sandbox": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm-deepseek": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-sandbox-local": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-sandbox-policy": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-shell-env": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-subprocess-local": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tool-bash": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-user-approval": "^0.1.0-rc.6",
+    "@larksuiteoapi/node-sdk": "^1.73.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "im-bridge",
+    "feishu",
+    "lark",
+    "ai-agent",
+    "remote-approval",
+    "kongmu"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/kongmu-im-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/kongmu-im-bridge/issues"
+  },
+  "homepage": "https://github.com/your-org/kongmu-im-bridge",
+  "author": "kongmu-im-bridge contributors"
+}
