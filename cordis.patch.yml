@@ -1,7 +1,7 @@
 # kongmu-im-bridge 仓库根 bundle（dsh.bundle manifest 要求的加载配置）
 #
 # 用途：让一键安装生效：
-#   dsh plugin --profile web add github:your-org/kongmu-im-bridge
+#   dsh plugin --profile web add github:caoxiaohu7745-bot/kongmu-im-bridge
 # 等价于分别安装 kongmu-im（核心）+ kongmu-im-feishu（飞书渠道）；
 # 插件代码来自根依赖里声明的 npm 发布包（版本与 Release 自动同步，
 # 见 .github/workflows/npm-publish.yml）。

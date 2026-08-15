@@ -35,5 +35,5 @@
 
 ## 发布前必改（脱敏/身份替换点）
 
-- 各 package.json 的 `author` / `repository` / `homepage` 中的 `your-org` 占位符
+- 各 package.json 的 `author` / `repository` / `homepage` 中的 `caoxiaohu7745-bot` 占位符
 - README 中的仓库地址占位符

@@ -17,7 +17,7 @@ npm install -g @deepseek-ai/dsh    # 全局安装；验证 dsh --version
 dsh plugin --profile web add kongmu-im kongmu-im-feishu -w
 
 # 或者从 GitHub 一键装齐（发布仓库后可用）
-# dsh plugin --profile web add github:your-org/kongmu-im-bridge -w
+# dsh plugin --profile web add github:caoxiaohu7745-bot/kongmu-im-bridge -w
 ```
 
 装完插件自带默认配置（`dsh.bundle` 自动应用），**不需要手动改配置文件**。

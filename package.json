@@ -60,11 +60,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-org/kongmu-im-bridge.git"
+    "url": "git+https://github.com/caoxiaohu7745-bot/kongmu-im-bridge.git"
   },
   "bugs": {
-    "url": "https://github.com/your-org/kongmu-im-bridge/issues"
+    "url": "https://github.com/caoxiaohu7745-bot/kongmu-im-bridge/issues"
   },
-  "homepage": "https://github.com/your-org/kongmu-im-bridge",
+  "homepage": "https://github.com/caoxiaohu7745-bot/kongmu-im-bridge",
   "author": "kongmu-im-bridge contributors"
 }

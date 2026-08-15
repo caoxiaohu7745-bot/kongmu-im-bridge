@@ -56,7 +56,7 @@ jobs:
             fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n');
           }
           // 根包（kongmu-im-bridge）：版本与对 2 个发布包的依赖范围同步，
-          // 这样 dsh plugin add github:your-org/kongmu-im-bridge 装到的永远是最新发布版
+          // 这样 dsh plugin add github:caoxiaohu7745-bot/kongmu-im-bridge 装到的永远是最新发布版
           const root = 'package.json';
           const rd = JSON.parse(fs.readFileSync(root, 'utf8'));
           rd.version = v;
